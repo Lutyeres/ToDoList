@@ -1,5 +1,7 @@
 package com.luty.todolist.domain.service;
 
+import com.luty.todolist.domain.exception.EntidadeNaoEncontradaException;
+import com.luty.todolist.domain.exception.NegocioException;
 import com.luty.todolist.domain.model.Task;
 import com.luty.todolist.domain.repository.TaskRepository;
 import jakarta.transaction.Transactional;
@@ -27,7 +29,7 @@ public class TaskService {
     }
 
     public Task findTaskById(BigDecimal id){
-        return taskRepository.findById(id).orElseThrow(() -> new RuntimeException("Tarefa não encontrada"));
+        return taskRepository.findById(id).orElseThrow(() -> new EntidadeNaoEncontradaException("Tarefa não encontrada"));
     }
 
     @Transactional
@@ -44,7 +46,7 @@ public class TaskService {
         Task task = findTaskById(id);
 
         if(task.getStatus() == "FINALIZADA"){
-            throw new RuntimeException("Está tarefa já está finalizada");
+            throw new NegocioException("Está tarefa já está finalizada");
         }
 
         task.setStatus("FINALIZADA");
