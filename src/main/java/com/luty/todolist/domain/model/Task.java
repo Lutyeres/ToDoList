@@ -21,5 +21,6 @@ public class Task {
     private BigDecimal id;
     private String descricao;
     private String status;
+    private boolean activa;
 
 }
